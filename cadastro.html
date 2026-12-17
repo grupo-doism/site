@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadastro · Fluxxu</title>
-<meta name="description" content="Comece a usar o Fluxxu: 30 dias grátis, sem cartão de crédito.">
+<meta name="description" content="Crie sua conta no Fluxxu e comece a usar na hora.">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#111514">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,18 +42,19 @@ a{color:#0B7A45}a:hover{color:#075432}
 <a href="recursos.html" style="color: #5B6461; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px">Recursos</a>
 <a href="planos.html" style="color: #5B6461; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px">Planos</a>
 <a href="pessoal.html" style="color: #5B6461; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px">Pessoal <span style="background: #E6F2FE; color: #0B5FB0; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px">grátis</span></a>
+<a href="contato.html" style="color: #5B6461; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px">Fale conosco</a>
 <a href="https://app.fluxxu.com.br" style="color: #111514; text-decoration: none; font-size: 15px; font-weight: 700; padding: 10px 18px; border: 1px solid #D8DEDB; border-radius: 999px">Entrar</a>
-<a href="cadastro.html" style="background: #111514; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 999px">Teste grátis</a>
+<a href="cadastro.html" style="background: #111514; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 999px">Começar</a>
 </nav>
 </div>
 </header>
 <main class="cad">
 <section class="cad-l">
-<p style="margin:0;font-size:14px;font-weight:700;color:#0B7A45;letter-spacing:.5px">Teste grátis por 30 dias</p>
+<p style="margin:0;font-size:14px;font-weight:700;color:#0B7A45;letter-spacing:.5px">Crie sua conta</p>
 <h1 style="margin:0;font-size:48px;line-height:1.05;letter-spacing:-1.6px;font-weight:800">Comece agora.</h1>
 <p style="margin:0;font-size:18px;color:#5B6461">Preencha os dados da sua empresa e entre no sistema na hora. Sem cartão de crédito.</p>
 <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#3F4845">
-<li>✓ Acesso imediato, com todos os recursos</li><li>✓ Depois do teste: Trimestral, Anual ou Full — você escolhe</li><li>✓ Cancele quando quiser</li><li>✓ Seus dados são só seus</li></ul>
+<li>✓ Acesso imediato, com todos os recursos</li><li>✓ Planos Trimestral, Anual ou Full — você escolhe</li><li>✓ Cancele quando quiser</li><li>✓ Seus dados são só seus</li></ul>
 <p class="leg" style="margin-top:12px">Já tem cadastro? <a href="https://app.fluxxu.com.br">Entrar no sistema</a></p>
 </section>
 <form class="cad-f" id="fCad" novalidate>
@@ -65,14 +66,14 @@ a{color:#0B7A45}a:hover{color:#075432}
 <div class="fld"><label for="email">E-mail <span class="leg">(para recuperar a senha)</span></label><input id="email" type="email" autocomplete="email" required maxlength="160"></div>
 <div class="row2"><div class="fld"><label for="senha">Crie uma senha</label><input id="senha" type="password" autocomplete="new-password" required minlength="8" placeholder="8+ caracteres, letras e números"></div>
 <div class="fld"><label for="senha2">Repita a senha</label><input id="senha2" type="password" autocomplete="new-password" required></div></div>
-<div class="fld"><label>Plano depois do teste</label><div class="planos">
+<div class="fld"><label>Plano</label><div class="planos">
 <label><input type="radio" name="plano" value="trimestral"><span><b>Trimestral</b><br><span class="leg">R$ 450 por loja a cada 3 meses</span></span></label>
 <label><input type="radio" name="plano" value="anual" checked><span><b>Anual</b><br><span class="leg">R$ 1.500/ano a 1ª loja + R$ 100/mês por adicional</span></span></label>
 <label><input type="radio" name="plano" value="full"><span><b>Full</b><br><span class="leg">R$ 2.000/mês até 20 lojas</span></span></label></div></div>
 <div class="hp" aria-hidden="true"><label for="site_hp">Não preencha</label><input id="site_hp" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso e a política de privacidade</a>.</span></label>
 <p class="erro" id="erro" role="alert"></p>
-<button class="btn-pri" type="submit" id="btn">Criar minha conta grátis</button>
+<button class="btn-pri" type="submit" id="btn">Criar minha conta</button>
 <p class="leg" style="margin:0">Você entra com o CNPJ e a senha criada. O login é liberado na hora.</p>
 </form>
 </main>
@@ -99,10 +100,10 @@ a{color:#0B7A45}a:hover{color:#075432}
     b.disabled=true; b.textContent="Criando sua conta…";
     fetch(URL_SB+"/functions/v1/admin",{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+ANON},body:JSON.stringify(d)})
       .then(function(r){return r.json();}).then(function(r){
-        if(!r||!r.ok){ b.disabled=false; b.textContent="Criar minha conta grátis"; er.textContent=(r&&r.erro)||"Não foi possível concluir. Tente de novo."; return; }
-        $("fCad").innerHTML='<div class="ok"><h2 style="margin:0 0 8px">Conta criada! 🎉</h2><p style="margin:0">Seu teste grátis de 30 dias já começou. Abrindo o sistema…</p></div>';
+        if(!r||!r.ok){ b.disabled=false; b.textContent="Criar minha conta"; er.textContent=(r&&r.erro)||"Não foi possível concluir. Tente de novo."; return; }
+        $("fCad").innerHTML='<div class="ok"><h2 style="margin:0 0 8px">Conta criada! 🎉</h2><p style="margin:0">A primeira cobrança do seu plano já está em Contas a pagar. Abrindo o sistema…</p></div>';
         setTimeout(function(){ location.href=APP+"/?novo=1&login="+encodeURIComponent(r.login||dig(d.cnpj)); },1800);
-      }).catch(function(){ b.disabled=false; b.textContent="Criar minha conta grátis"; er.textContent="Sem conexão com o servidor. Tente de novo."; });
+      }).catch(function(){ b.disabled=false; b.textContent="Criar minha conta"; er.textContent="Sem conexão com o servidor. Tente de novo."; });
   });
 })();
 </script>
@@ -113,6 +114,7 @@ a{color:#0B7A45}a:hover{color:#075432}
 <a href="recursos.html" style="color: #3F4845; text-decoration: none">Recursos</a>
 <a href="planos.html" style="color: #3F4845; text-decoration: none">Planos</a>
 <a href="https://app.fluxxu.com.br" style="color: #3F4845; text-decoration: none">Entrar</a>
+<a href="contato.html" style="color: #3F4845; text-decoration: none">Fale conosco</a>
 <a href="mailto:contato@fluxxu.com.br" style="color: #3F4845; text-decoration: none">contato@fluxxu.com.br</a>
 </nav>
 <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
