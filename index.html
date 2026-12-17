@@ -13,7 +13,7 @@
 <style>
 body{margin:0}
 a{color:#0B7A45}a:hover{color:#075432}
-video::cue{background:rgba(17,21,20,.82);color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:.9em;line-height:1.4}
+.snd{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:0;background:rgba(17,21,20,.82);color:#fff;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(17,21,20,.18)}.snd:hover{background:#111514}video::cue{background:rgba(17,21,20,.82);color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:.9em;line-height:1.4}
 </style>
 
 </head>
@@ -48,7 +48,7 @@ video::cue{background:rgba(17,21,20,.82);color:#fff;font-family:"Plus Jakarta Sa
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 0 24px">
 <div style="background: #F5F8F6; border: 1px solid #EEF1EF; border-radius: 28px; padding: 24px">
-<video src="assets/videos/dashboard.mp4" poster="assets/videos/dashboard.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: o painel do Fluxxu com os indicadores do mês" style="width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 24px 60px rgba(17,21,20,.12); background: #fff"><track kind="captions" srclang="pt-BR" label="Português" src="assets/videos/dashboard.vtt" default></video>
+<div style="position: relative"><video id="vHome" src="assets/videos/dashboard.mp4" poster="assets/videos/dashboard.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: o painel do Fluxxu com os indicadores do mês" style="width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 24px 60px rgba(17,21,20,.12); background: #fff"><track kind="captions" srclang="pt-BR" label="Português" src="assets/videos/dashboard.vtt" default></video><button type="button" class="snd" data-snd="vHome">🔊 Ouvir narração</button></div>
 </div>
 <p style="margin: 16px 0 0; text-align: center"><a href="recursos.html#videos" style="font-weight: 700; text-decoration: none">▶ Veja todas as funcionalidades em vídeo</a></p>
 </section>
@@ -134,5 +134,6 @@ video::cue{background:rgba(17,21,20,.82);color:#fff;font-family:"Plus Jakarta Sa
 </footer>
 
 </div>
+<script>(function(){document.querySelectorAll("[data-snd]").forEach(function(b){var v=document.getElementById(b.dataset.snd);function upd(){b.textContent=v.muted?"🔊 Ouvir narração":"🔇 Tirar o som";b.setAttribute("aria-pressed",v.muted?"false":"true");}b.addEventListener("click",function(){if(v.muted){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.muted=true;}upd();});v.addEventListener("volumechange",upd);upd();});})();</script>
 </body>
 </html>
