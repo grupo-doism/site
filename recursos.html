@@ -39,6 +39,29 @@ a{color:#0B7A45}a:hover{color:#075432}
 <h1 style="margin: 0; max-width: 760px; font-size: clamp(34px, 8.5vw, 56px); line-height: 1.05; letter-spacing: -1.8px; font-weight: 800; text-wrap: balance">Simples por fora. Completo por dentro.</h1>
 </section>
 
+<section id="videos" style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 0; scroll-margin-top: 24px">
+<style>
+.vt{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid #D8DEDB;background:#fff;color:#3F4845;cursor:pointer}
+.vt:hover{border-color:#111514;color:#111514}.vt[aria-pressed="true"]{background:#111514;border-color:#111514;color:#fff}
+</style>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B6461; letter-spacing: 2px">VEJA FUNCIONANDO</p>
+<div role="group" aria-label="Escolha a funcionalidade" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vt" data-v="dashboard" data-d="O que precisa da sua atenção, faturamento dos últimos meses, saldo, contas a vencer e resultado do mês, tudo na primeira tela." aria-pressed="true">Dashboard</button><button type="button" class="vt" data-v="contas" data-d="Lançar uma despesa com categoria e loja, ver o que está em aberto e registrar o pagamento em dois cliques." aria-pressed="false">Contas a pagar</button><button type="button" class="vt" data-v="dre" data-d="O resultado do negócio mês a mês, com taxas de cartão calculadas sozinhas, por competência ou por caixa." aria-pressed="false">DRE financeiro</button><button type="button" class="vt" data-v="desempenho" data-d="O ranking das lojas pelo que faturam e pelo que sobra, e o fluxo de caixa do ano com entradas e saídas." aria-pressed="false">Desempenho e fluxo de caixa</button><button type="button" class="vt" data-v="bpo" data-d="Envie boletos e notas para o seu BPO pelo bate-papo e veja no histórico quem fez o quê e quando." aria-pressed="false">Bate-papo e histórico</button></div>
+<p id="vDesc" style="margin: 0; color: #5B6461; font-size: 17px; min-height: 26px">O que precisa da sua atenção, faturamento dos últimos meses, saldo, contas a vencer e resultado do mês, tudo na primeira tela.</p>
+<div style="background: #F5F8F6; border: 1px solid #EEF1EF; border-radius: 28px; padding: clamp(10px, 2.5vw, 24px)">
+<video id="vPlayer" src="assets/videos/dashboard.mp4" poster="assets/videos/dashboard.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(17,21,20,.12)"></video>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5B6461">Vídeos gravados no sistema com dados fictícios.</p>
+</div>
+<script>
+(function(){ var v=document.getElementById("vPlayer"), d=document.getElementById("vDesc");
+  document.querySelectorAll(".vt").forEach(function(b){ b.addEventListener("click",function(){
+    document.querySelectorAll(".vt").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    v.poster="assets/videos/"+b.dataset.v+".jpg"; v.src="assets/videos/"+b.dataset.v+".mp4"; d.textContent=b.dataset.d; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }); });
+})();
+</script>
+</section>
+
 <section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B6461; letter-spacing: 2px">01 · FINANCEIRO</p>
