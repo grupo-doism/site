@@ -54,7 +54,7 @@ a{color:#0B7A45}a:hover{color:#075432}
 <h1 style="margin:0;font-size:48px;line-height:1.05;letter-spacing:-1.6px;font-weight:800">Comece agora.</h1>
 <p style="margin:0;font-size:18px;color:#5B6461">Preencha os dados da sua empresa e entre no sistema na hora. Sem cartão de crédito.</p>
 <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#3F4845">
-<li>✓ Acesso imediato, com todos os recursos</li><li>✓ Planos Trimestral, Anual ou Full — você escolhe</li><li>✓ Cancele quando quiser</li><li>✓ Seus dados são só seus</li></ul>
+<li>✓ Acesso imediato, com todos os recursos</li><li>✓ Planos ONE, FIVE ou TEN — trimestral ou anual</li><li>✓ Cancele quando quiser</li><li>✓ Seus dados são só seus</li></ul>
 <p class="leg" style="margin-top:12px">Já tem cadastro? <a href="https://app.fluxxu.com.br">Entrar no sistema</a></p>
 </section>
 <form class="cad-f" id="fCad" novalidate>
@@ -67,9 +67,13 @@ a{color:#0B7A45}a:hover{color:#075432}
 <div class="row2"><div class="fld"><label for="senha">Crie uma senha</label><input id="senha" type="password" autocomplete="new-password" required minlength="8" placeholder="8+ caracteres, letras e números"></div>
 <div class="fld"><label for="senha2">Repita a senha</label><input id="senha2" type="password" autocomplete="new-password" required></div></div>
 <div class="fld"><label>Plano</label><div class="planos">
-<label><input type="radio" name="plano" value="trimestral"><span><b>Trimestral</b><br><span class="leg">R$ 450 por loja a cada 3 meses</span></span></label>
-<label><input type="radio" name="plano" value="anual" checked><span><b>Anual</b><br><span class="leg">R$ 1.500/ano a 1ª loja + R$ 100/mês por adicional</span></span></label>
-<label><input type="radio" name="plano" value="full"><span><b>Full</b><br><span class="leg">R$ 2.000/mês até 20 lojas</span></span></label></div></div>
+<label><input type="radio" name="plano" value="one" checked><span><b>ONE</b><br><span class="leg">1 loja · R$ 69,90 por loja/mês</span></span></label>
+<label><input type="radio" name="plano" value="five"><span><b>FIVE</b><br><span class="leg">2 a 5 lojas · R$ 59,90 por loja/mês</span></span></label>
+<label><input type="radio" name="plano" value="ten"><span><b>TEN</b><br><span class="leg">6 a 10 lojas · R$ 49,90 por loja/mês</span></span></label></div></div>
+<div class="fld"><label>Pagamento</label><div class="planos">
+<label><input type="radio" name="ciclo" value="trimestral" checked><span><b>Trimestral</b><br><span class="leg">cobrado a cada 3 meses</span></span></label>
+<label><input type="radio" name="ciclo" value="anual"><span><b>Anual</b><br><span class="leg">paga 10 meses e usa 12</span></span></label></div>
+<p class="leg" style="margin:6px 0 0">Mais de 10 lojas? <a href="contato.html">Fale conosco</a>.</p></div>
 <div class="hp" aria-hidden="true"><label for="site_hp">Não preencha</label><input id="site_hp" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso e a política de privacidade</a>.</span></label>
 <p class="erro" id="erro" role="alert"></p>
@@ -81,14 +85,14 @@ a{color:#0B7A45}a:hover{color:#075432}
 (function(){
   var URL_SB="https://tmiciagujxrxjvtrtlkv.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtaWNpYWd1anhyeGp2dHJ0bGt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5OTg5NjQsImV4cCI6MjEwNzU3NDk2NH0.UT26ycK643i5gDW-KtuTDHRVHnXilnbJXc6_qz5UAmA", APP="https://app.fluxxu.com.br";
   var t0=Date.now(), $=function(id){return document.getElementById(id);};
-  var qp=new URLSearchParams(location.search); var qpl=document.querySelector('input[name=plano][value="'+(qp.get("plano")||"").toLowerCase()+'"]'); if(qpl) qpl.checked=true;
+  var qp=new URLSearchParams(location.search); var qpl=document.querySelector('input[name=plano][value="'+(qp.get("plano")||"").toLowerCase()+'"]'); if(qpl) qpl.checked=true; var qci=document.querySelector('input[name=ciclo][value="'+(qp.get("ciclo")||"").toLowerCase()+'"]'); if(qci) qci.checked=true;
   var dig=function(s){return String(s||"").replace(/\D/g,"");};
   $("cnpj").addEventListener("input",function(e){var d=dig(e.target.value).slice(0,14); e.target.value=d.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2");});
   $("tel").addEventListener("input",function(e){var d=dig(e.target.value).slice(0,11); e.target.value=d.length>10?d.replace(/(\d{2})(\d{5})(\d{0,4})/,"($1) $2-$3"):d.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3").replace(/-$/,"");});
   function cnpjOk(c){ c=dig(c); if(c.length!==14||/^(\d)\1+$/.test(c)) return false; var calc=function(n){var s=0,p=n-7; for(var i=0;i<n;i++){ s+=+c[i]*p--; if(p<2) p=9; } var r=s%11; return r<2?0:11-r;}; return calc(12)===+c[12]&&calc(13)===+c[13]; }
   $("fCad").addEventListener("submit",function(ev){ ev.preventDefault(); var er=$("erro"), b=$("btn"); er.textContent="";
     var d={acao:"autoCadastro",razao:$("razao").value.trim(),cnpj:$("cnpj").value,tipo:$("tipo").value,nome:$("nome").value.trim(),telefone:$("tel").value,email:$("email").value.trim(),
-      senha:$("senha").value,plano:(document.querySelector('input[name=plano]:checked')||{}).value||"anual",aceite:$("aceite").checked,site_hp:$("site_hp").value,t:t0};
+      senha:$("senha").value,plano:(document.querySelector('input[name=plano]:checked')||{}).value||"one",ciclo:(document.querySelector('input[name=ciclo]:checked')||{}).value||"trimestral",aceite:$("aceite").checked,site_hp:$("site_hp").value,t:t0};
     if(d.razao.length<3) return er.textContent="Informe a razão social.";
     if(!cnpjOk(d.cnpj)) return er.textContent="Confira o CNPJ.";
     if(d.nome.length<3) return er.textContent="Informe o seu nome.";

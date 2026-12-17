@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos · Fluxxu</title>
-<meta name="description" content="Trimestral (R$ 450 por loja), Anual (R$ 1.500/ano pela 1ª loja + R$ 100/mês por loja adicional) ou Full (R$ 2.000/mês até 20 lojas).">
-<meta property="og:title" content="Planos · Fluxxu"><meta property="og:description" content="Trimestral (R$ 450 por loja), Anual (R$ 1.500/ano pela 1ª loja + R$ 100/mês por loja adicional) ou Full (R$ 2.000/mês até 20 lojas)."><meta property="og:type" content="website"><meta property="og:image" content="https://www.fluxxu.com.br/assets/tela-dashboard.jpg"><meta property="og:locale" content="pt_BR">
+<meta name="description" content="ONE (1 loja, R$ 69,90 por loja/mês), FIVE (até 5 lojas, R$ 59,90) e TEN (até 10 lojas, R$ 49,90). Trimestral ou anual, com 2 meses de desconto no anual.">
+<meta property="og:title" content="Planos · Fluxxu"><meta property="og:description" content="ONE (1 loja, R$ 69,90 por loja/mês), FIVE (até 5 lojas, R$ 59,90) e TEN (até 10 lojas, R$ 49,90). Trimestral ou anual, com 2 meses de desconto no anual."><meta property="og:type" content="website"><meta property="og:image" content="https://www.fluxxu.com.br/assets/tela-dashboard.jpg"><meta property="og:locale" content="pt_BR">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#111514">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,36 +36,57 @@ a{color:#0B7A45}a:hover{color:#075432}
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; color: #0B7A45; letter-spacing: .5px">Planos</p>
-<h1 style="margin: 0; font-size: clamp(34px, 8.5vw, 56px); line-height: 1.05; letter-spacing: -1.8px; font-weight: 800">Três planos. Tudo incluído.</h1>
-<p style="margin: 0; font-size: 18px; color: #5B6461">Trimestral, Anual ou Full: escolha pelo tamanho da sua operação. Abriu uma loja, a cobrança acompanha.</p>
+<h1 style="margin: 0; font-size: clamp(34px, 8.5vw, 56px); line-height: 1.05; letter-spacing: -1.8px; font-weight: 800">Quanto mais lojas, menos por loja.</h1>
+<p style="margin: 0; font-size: 18px; color: #5B6461">Você paga por loja ativa. Escolha o plano pelo tamanho da operação e pague por trimestre ou por ano, com 2 meses de desconto.</p>
+<div role="group" aria-label="Forma de pagamento" style="display: inline-flex; gap: 4px; background: #EEF1EF; border-radius: 999px; padding: 4px; margin-top: 10px">
+<button type="button" class="ciclo" data-c="trimestral" aria-pressed="true">Trimestral</button>
+<button type="button" class="ciclo" data-c="anual" aria-pressed="false">Anual <span style="color: #0B7A45">· 2 meses grátis</span></button>
+</div>
 </section>
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-<div style="flex: 1 1 300px; border: 1px solid #E3E8E5; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px">
-<p style="margin: 0; font-weight: 700; font-size: 18px">Trimestral</p>
+<div style="flex: 1 1 250px; border: 1px solid #E3E8E5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px"><p style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: .5px">ONE</p></div>
+<p style="margin: 0; color: #5B6461; font-size: 15px"><b style="color:#111514">1 loja</b></p>
+<p style="margin: 6px 0 0"><span style="font-size: 44px; font-weight: 800; letter-spacing: -1.5px">R$ <span class="pr" data-t="69,90" data-a="58,25">69,90</span></span><span style="color: #5B6461"> /loja/mês</span></p>
+<p class="cob" data-t="Cobrado a cada 3 meses: R$ 209,70 por loja" data-a="Cobrado por ano: R$ 699,00 por loja (12 meses pelo preço de 10)" style="margin: 0; color: #5B6461; font-size: 14px">Cobrado a cada 3 meses: R$ 209,70 por loja</p>
+<p style="margin: 0; color: #5B6461; font-size: 14px">Para quem está começando.</p>
+<a href="cadastro.html?plano=one" data-k="one" class="assinar" style="margin-top: auto; text-align: center; border: 1px solid #111514; color: #111514; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
 </div>
-<p style="margin: 8px 0 0"><span style="font-size: 52px; font-weight: 800; letter-spacing: -1.8px">R$ 450</span><span style="color: #5B6461"> /trimestre</span></p>
-<p style="margin: 0; color: #5B6461; font-size: 15px"><b style="color:#111514">Por loja ativa</b>, cobrado a cada 3 meses<br>Ex.: 3 lojas = R$ 1.350 por trimestre</p>
-<a href="cadastro.html?plano=trimestral" style="margin-top: auto; text-align: center; border: 1px solid #111514; color: #111514; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
+<div style="flex: 1 1 250px; border: 1px solid #E3E8E5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px"><p style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: .5px">FIVE</p></div>
+<p style="margin: 0; color: #5B6461; font-size: 15px"><b style="color:#111514">De 2 a 5 lojas</b></p>
+<p style="margin: 6px 0 0"><span style="font-size: 44px; font-weight: 800; letter-spacing: -1.5px">R$ <span class="pr" data-t="59,90" data-a="49,92">59,90</span></span><span style="color: #5B6461"> /loja/mês</span></p>
+<p class="cob" data-t="Cobrado a cada 3 meses: R$ 179,70 por loja" data-a="Cobrado por ano: R$ 599,00 por loja (12 meses pelo preço de 10)" style="margin: 0; color: #5B6461; font-size: 14px">Cobrado a cada 3 meses: R$ 179,70 por loja</p>
+<p style="margin: 0; color: #5B6461; font-size: 14px">Ex.: 3 lojas = R$ 179,70 por mês.</p>
+<a href="cadastro.html?plano=five" data-k="five" class="assinar" style="margin-top: auto; text-align: center; border: 1px solid #111514; color: #111514; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
 </div>
-<div style="flex: 1 1 300px; background: #111514; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px">
-<p style="margin: 0; font-weight: 700; font-size: 18px">Anual</p><p style="margin: 0; background: #00BF63; color: #0A0A0A; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px">Mais econômico</p>
+<div style="flex: 1 1 250px; background: #111514; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px"><p style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: .5px">TEN</p><p style="margin: 0; background: #00BF63; color: #0A0A0A; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px">Menor preço por loja</p></div>
+<p style="margin: 0; color: #BAC2BE; font-size: 15px"><b style="color:#FFFFFF">De 6 a 10 lojas</b></p>
+<p style="margin: 6px 0 0"><span style="font-size: 44px; font-weight: 800; letter-spacing: -1.5px">R$ <span class="pr" data-t="49,90" data-a="41,58">49,90</span></span><span style="color: #BAC2BE"> /loja/mês</span></p>
+<p class="cob" data-t="Cobrado a cada 3 meses: R$ 149,70 por loja" data-a="Cobrado por ano: R$ 499,00 por loja (12 meses pelo preço de 10)" style="margin: 0; color: #BAC2BE; font-size: 14px">Cobrado a cada 3 meses: R$ 149,70 por loja</p>
+<p style="margin: 0; color: #BAC2BE; font-size: 14px">Ex.: 8 lojas = R$ 399,20 por mês.</p>
+<a href="cadastro.html?plano=ten" data-k="ten" class="assinar" style="margin-top: auto; text-align: center; background: #00BF63; color: #0A0A0A; border: 0; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
 </div>
-<p style="margin: 8px 0 0"><span style="font-size: 52px; font-weight: 800; letter-spacing: -1.8px">R$ 1.500</span><span style="color: #BAC2BE"> /ano</span></p>
-<p style="margin: 0; color: #BAC2BE; font-size: 15px"><b style="color:#FFFFFF">Por loja:</b> R$ 1.500/ano a 1ª loja<br>Cada loja adicional: <b style="color:#FFFFFF">+ R$ 100/mês</b> (R$ 1.200/ano)<br>Ex.: 3 lojas = R$ 3.900 por ano</p>
-<a href="cadastro.html?plano=anual" style="margin-top: auto; text-align: center; background: #00BF63; color: #0A0A0A; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
-</div>
-<div style="flex: 1 1 300px; border: 1px solid #E3E8E5; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px">
-<p style="margin: 0; font-weight: 700; font-size: 18px">Full</p><p style="margin: 0; background: #EEF1EF; color: #111514; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px">Para redes</p>
-</div>
-<p style="margin: 8px 0 0"><span style="font-size: 52px; font-weight: 800; letter-spacing: -1.8px">R$ 2.000</span><span style="color: #5B6461"> /mês</span></p>
-<p style="margin: 0; color: #5B6461; font-size: 15px">Até <b style="color:#111514">20 lojas ativas</b> no mesmo valor<br>Ideal para quem está crescendo rápido</p>
-<a href="cadastro.html?plano=full" style="margin-top: auto; text-align: center; border: 1px solid #111514; color: #111514; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Começar</a>
+<div style="flex: 1 1 250px; border: 1px dashed #CDD6D1; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: .5px">Mais de 10 lojas</p>
+<p style="margin: 0; color: #5B6461; font-size: 15px">Redes e operações maiores</p>
+<p style="margin: 6px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -.8px; line-height: 1.15">Preço sob consulta</p>
+<p style="margin: 0; color: #5B6461; font-size: 14px">Montamos um plano para o tamanho da sua rede, com implantação acompanhada.</p>
+<a href="contato.html" style="margin-top: auto; text-align: center; border: 1px solid #111514; color: #111514; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">Fale conosco</a>
 </div>
 </section>
+<style>.ciclo{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;color:#3F4845;padding:9px 18px;border-radius:999px;cursor:pointer}.ciclo[aria-pressed="true"]{background:#fff;color:#111514;box-shadow:0 1px 3px rgba(17,21,20,.12)}</style>
+<script>
+(function(){ var bs=document.querySelectorAll(".ciclo");
+  function set(c){ bs.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.c===c?"true":"false"); });
+    document.querySelectorAll(".pr").forEach(function(e){ e.textContent=c==="anual"?e.dataset.a:e.dataset.t; });
+    document.querySelectorAll(".cob").forEach(function(e){ e.textContent=c==="anual"?e.dataset.a:e.dataset.t; });
+    document.querySelectorAll(".assinar").forEach(function(a){ a.href="cadastro.html?plano="+a.dataset.k+(c==="anual"?"&ciclo=anual":""); }); }
+  bs.forEach(function(b){ b.addEventListener("click",function(){ set(b.dataset.c); }); });
+})();
+</script>
 
 <section style="max-width: 900px; margin: 0 auto; padding: 72px 24px 0">
 <h2 style="margin: 0 0 20px; font-size: 26px; font-weight: 800; letter-spacing: -.5px">Tudo incluído</h2>
@@ -82,7 +103,7 @@ a{color:#0B7A45}a:hover{color:#075432}
 <section style="max-width: 760px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 800; letter-spacing: -.5px">Dúvidas rápidas</h2>
 <details style="border-top: 1px solid #EEF1EF; padding: 16px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Preciso instalar algo?</summary><p style="margin: 8px 0 0; color: #5B6461">Não. Funciona no navegador, no computador e no celular.</p></details>
-<details style="border-top: 1px solid #EEF1EF; padding: 16px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Como a cobrança é calculada?</summary><p style="margin: 8px 0 0; color: #5B6461">Trimestral: R$ 450 por loja ativa a cada 3 meses. Anual: R$ 1.500 por ano pela primeira loja e R$ 100 por mês (R$ 1.200 por ano) por loja adicional. Full: R$ 2.000 por mês para até 20 lojas ativas. Ativou ou desativou uma loja, a próxima cobrança já acompanha, e dá para trocar de plano dentro do sistema.</p></details>
+<details style="border-top: 1px solid #EEF1EF; padding: 16px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Como a cobrança é calculada?</summary><p style="margin: 8px 0 0; color: #5B6461">Você paga por loja ativa: R$ 69,90 no ONE (1 loja), R$ 59,90 no FIVE (2 a 5 lojas) e R$ 49,90 no TEN (6 a 10 lojas), por loja e por mês. No trimestral, a cobrança vem a cada 3 meses; no anual, você paga 10 meses e usa 12. Para ativar mais lojas do que o seu plano permite, é só pedir a liberação à equipe Fluxxu dentro do sistema. Acima de 10 lojas, o preço é combinado.</p></details>
 <details style="border-top: 1px solid #EEF1EF; border-bottom: 1px solid #EEF1EF; padding: 16px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Meus dados ficam seguros?</summary><p style="margin: 8px 0 0; color: #5B6461">Cada empresa vê só os próprios dados, e tudo fica registrado no Histórico.</p></details>
 </section>
 
